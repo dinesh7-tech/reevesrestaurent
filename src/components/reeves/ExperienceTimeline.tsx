@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { SectionBadge, EASE } from "./primitives";
 
 const ITEMS = [
-  { n: "01", title: "Authentic Biryanis", body: "Slow-cooked in copper handi with heritage spices and aged premium basmati — a Royale signature served with measured ceremony." },
+  { n: "01", title: "Authentic Biryanis", body: "Slow-cooked in copper handi with heritage spices and aged premium basmati — a Reeves signature served with measured ceremony." },
   { n: "02", title: "Royal Ambience", body: "Arched interiors, warm chandeliers, and quiet corners designed for unhurried gatherings and intimate celebrations." },
   { n: "03", title: "Attentive Hospitality", body: "Trained stewards anticipate every need — a glass refilled, a chair pulled, a moment remembered." },
   { n: "04", title: "Multi-Cuisine Excellence", body: "Andhra heritage, North Indian classics, Chinese wok craft and Continental favorites — composed by a single discerning kitchen." },
@@ -15,7 +15,7 @@ export function ExperienceTimeline() {
         <div className="flex flex-col items-center text-center">
           <SectionBadge>The Experience</SectionBadge>
           <h2 className="mt-8 font-display font-light leading-[0.95] text-espresso" style={{ fontSize: "clamp(40px, 5.5vw, 80px)" }}>
-            Four pillars of the <span className="italic text-gold">Royale</span> table.
+            Four pillars of the <span className="italic text-gold">Reeves</span> table.
           </h2>
         </div>
         <div className="relative mt-24">

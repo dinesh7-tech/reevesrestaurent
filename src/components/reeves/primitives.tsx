@@ -91,7 +91,7 @@ export function WordsPullUpMultiStyle({
 
 export function AnimatedCounter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "-10px" });
   const [val, setVal] = useState(0);
   useEffect(() => {
     if (!inView) return;

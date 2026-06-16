@@ -3,13 +3,26 @@ import { Navbar } from "@/components/reeves/Navbar";
 import { Footer } from "@/components/reeves/Footer";
 import { SectionBadge, MouseGlow } from "@/components/reeves/primitives";
 import { motion } from "framer-motion";
+import { SEO_CONFIG } from "../lib/seo-config";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us — Reeves Royale Kakinada" },
-      { name: "description", content: "Learn about Reeves Royale Kakinada, our values, and our commitment to quality, transparency, and outstanding customer service." },
+      { title: "About Us — Reeves Restaurant Kakinada" },
+      { name: "description", content: "Learn about Reeves Restaurant Kakinada: our rich culinary history, commitment to quality, and standard of royal hospitality in Surya Rao Peta, Kakinada." },
+      { property: "og:title", content: "About Us — Reeves Restaurant Kakinada" },
+      { property: "og:description", content: "Learn about Reeves Restaurant Kakinada: our rich culinary history, commitment to quality, and standard of royal hospitality." },
+      { property: "og:image", content: "https://lovable-royale.vercel.app/fine-dining.jpg" },
+      { property: "og:url", content: `${SEO_CONFIG.siteUrl}/about` },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "About Us — Reeves Restaurant Kakinada" },
+      { name: "twitter:description", content: "Learn about Reeves Restaurant Kakinada: our rich culinary history, commitment to quality, and standard of royal hospitality." },
+      { name: "twitter:image", content: "https://lovable-royale.vercel.app/fine-dining.jpg" }
     ],
+    links: [
+      { rel: "canonical", href: `${SEO_CONFIG.siteUrl}/about` }
+    ]
   }),
   component: About,
 });
@@ -44,7 +57,7 @@ function About() {
               
               <div className="relative z-10 flex flex-col gap-8 font-body text-base md:text-lg text-espresso/90 leading-[1.8]">
                 <p className="font-display text-2xl md:text-3xl italic text-gold font-light leading-relaxed">
-                  Welcome to REEVES ROYALE Kakinada, your trusted destination for quality products and exceptional customer service.
+                  Welcome to REEVES RESTAURANT Kakinada, your trusted destination for quality products and exceptional customer service.
                 </p>
                 
                 <p>
@@ -52,7 +65,7 @@ function About() {
                 </p>
                 
                 <p>
-                  At REEVES ROYALE Kakinada, we believe in building lasting relationships with our customers through honesty, transparency, and a commitment to excellence. Our goal is to make your shopping experience simple, secure, and enjoyable.
+                  At REEVES RESTAURANT Kakinada, we believe in building lasting relationships with our customers through honesty, transparency, and a commitment to excellence. Our goal is to make your shopping experience simple, secure, and enjoyable.
                 </p>
                 
                 <p>
@@ -60,7 +73,7 @@ function About() {
                 </p>
                 
                 <p className="font-display italic text-gold text-xl mt-4">
-                  Thank you for choosing REEVES ROYALE Kakinada.
+                  Thank you for choosing REEVES RESTAURANT Kakinada.
                 </p>
               </div>
             </div>

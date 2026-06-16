@@ -38,7 +38,7 @@ export function RoyalAmbience() {
         <div className="flex flex-col items-center text-center">
           <SectionBadge>Royal Ambience</SectionBadge>
           <h2 className="mt-8 font-display font-light leading-[0.95] text-espresso" style={{ fontSize: "clamp(40px, 5.5vw, 80px)" }}>
-            Three rooms. One <span className="italic text-gold">Royale</span> mood.
+            Three rooms. One <span className="italic text-gold">signature</span> mood.
           </h2>
         </div>
         <div className="mt-20 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
@@ -61,7 +61,10 @@ export function RoyalAmbience() {
                 <div className="absolute inset-0 z-0">
                   <img
                     src={c.image}
-                    alt={c.title}
+                    alt={`${c.title} at Reeves Restaurant Kakinada - Fine Dining Ambience`}
+                    loading="lazy"
+                    width={460}
+                    height={540}
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-black/40 mix-blend-multiply" />

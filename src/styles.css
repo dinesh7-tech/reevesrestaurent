@@ -1,11 +1,20 @@
 @import "tailwindcss" source(none);
-@source "../src";
 @import "tw-animate-css";
+
+@source "../src";
+
+@font-face {
+  font-family: "Roigant";
+  src: url("/Roigant.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Reeves Royale design system — luxury parchment, espresso, royal gold.
+ * Reeves Restaurant design system — luxury parchment, espresso, royal gold.
  */
 
 @theme inline {
@@ -50,7 +59,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Reeves Royale tokens */
+  /* Reeves Restaurant tokens */
   --color-bg-main: #F6F0E4;
   --color-bg-alt: #ECE2CD;
   --color-card-cream: #FBF8F1;
@@ -199,6 +208,10 @@
   font-family: var(--font-display);
 }
 
+@utility font-roigant {
+  font-family: "Roigant", serif;
+}
+
 @utility font-body {
   font-family: var(--font-body);
 }
@@ -276,5 +289,24 @@
   &:hover::after {
     transform: scaleX(1);
     transform-origin: left;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-marquee {
+  animation: marquee 35s linear infinite;
+}
+
+@utility pause-hover {
+  &:hover {
+    animation-play-state: paused;
   }
 }

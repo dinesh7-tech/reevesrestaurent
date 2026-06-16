@@ -1,47 +1,59 @@
 import { motion } from "framer-motion";
-import { Truck, Wifi, CreditCard, ParkingCircle, Check, Info } from "lucide-react";
+import { Utensils, Accessibility, Sparkles, CreditCard, Check, Info } from "lucide-react";
 import { SectionBadge, EASE } from "./primitives";
 
 const AMENITIES_DATA = [
   {
-    title: "Services & Dining",
-    icon: Truck,
+    title: "Dining & Offerings",
+    icon: Utensils,
     items: [
-      "No-contact delivery",
-      "Delivery & Takeaway",
-      "Dine-in seating",
-      "Lunch & Dinner",
-      "Catering service",
+      "Dine-in with table service",
+      "Lunch, dinner & catering",
+      "Great desserts & sweet highlights",
+      "Private dining rooms",
+      "All-you-can-eat options",
+      "Quick bites & small plates",
+      "Vegetarian offerings",
+      "Alcohol, cocktails & happy hour",
     ],
   },
   {
-    title: "Amenities & Crowd",
-    icon: Wifi,
+    title: "Amenities & Access",
+    icon: Accessibility,
     items: [
+      "Wheelchair-accessible toilet",
       "Free Wi-Fi access",
-      "Clean restrooms",
-      "Family friendly",
-      "Good for kids",
+      "Clean restroom amenities",
+      "Good for kids & birthdays",
+      "Family friendly layout",
+      "Free parking lot on site",
+      "Free street parking available",
     ],
   },
   {
-    title: "Payments",
+    title: "Atmosphere & Crowd",
+    icon: Sparkles,
+    items: [
+      "Casual, cozy & quiet vibe",
+      "Romantic & trendy setting",
+      "Upmarket & elegant interior",
+      "Welcoming for family & groups",
+      "Popular for locals & tourists",
+      "University students welcome",
+    ],
+  },
+  {
+    title: "Planning & Payments",
     icon: CreditCard,
     items: [
-      "Google Pay & UPI",
+      "Accepts online reservations",
+      "Lunch reservations recommended",
+      "Dinner reservations recommended",
+      "Google Pay & UPI payments",
       "NFC mobile payments",
-      "Credit cards",
-      "Debit cards",
+      "Credit & debit cards accepted",
     ],
-  },
-  {
-    title: "Parking & Access",
-    icon: ParkingCircle,
-    items: [
-      "Free parking lot",
-      "Free street parking",
-    ],
-    note: "Somewhat difficult to find a space during peak dining hours.",
+    note: "Usually a wait during peak dining hours. Reservations are highly recommended.",
   },
 ];
 
@@ -55,7 +67,7 @@ export function InfoStrip() {
         <div className="flex flex-col items-center text-center mb-16">
           <SectionBadge>Guest Conveniences</SectionBadge>
           <h2 className="mt-6 font-display font-light text-espresso leading-tight" style={{ fontSize: "clamp(32px, 4.5vw, 60px)" }}>
-            Royale Services & <span className="italic text-gold">Amenities</span>
+            Reeves Services & <span className="italic text-gold">Amenities</span>
           </h2>
           <p className="mt-4 max-w-lg mx-auto font-body text-sm text-warm">
             We strive to provide a seamless dining experience, from flexible payment methods to convenient services.
@@ -83,7 +95,7 @@ export function InfoStrip() {
                 </div>
 
                 {/* Group Title */}
-                <h3 className="font-display text-xl text-espresso mb-5 group-hover:text-gold transition-colors duration-300">
+                <h3 className="font-roigant text-xl text-espresso mb-5 group-hover:text-gold transition-colors duration-300">
                   {group.title}
                 </h3>
 

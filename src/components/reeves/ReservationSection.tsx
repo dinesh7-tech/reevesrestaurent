@@ -4,6 +4,7 @@ import { ArrowUpRight, MessageSquare } from "lucide-react";
 import { GoldDivider, EASE, FloatingParticles } from "./primitives";
 import { GOOGLE_MAPS_URL } from "@/data/menu";
 import { Calendar20 } from "@/components/ui/demo";
+import { trackFormSubmission, trackWhatsAppClick, trackPhoneCallClick, trackEvent } from "@/lib/analytics";
 
 export function ReservationSection() {
   const [name, setName] = useState("");
@@ -26,14 +27,18 @@ export function ReservationSection() {
       year: "numeric",
     });
 
-    const formattedMessage = `Hello Reeves Royale, I would like to reserve a table:
+    const formattedMessage = `Hello Reeves Restaurant, I would like to reserve a table:
 - Name: ${name}
 - Guests: ${guests}
 - Date: ${dateStr}
 - Time: ${selectedTime}
 ${message.trim() ? `- Message: ${message.trim()}` : ""}`;
 
-    const whatsappUrl = `https://wa.me/919160345682?text=${encodeURIComponent(formattedMessage)}`;
+    // Track analytics events
+    trackFormSubmission("Reservation Form", guests, selectedTime || "", dateStr);
+    trackWhatsAppClick("Reservation_Form_Submit");
+
+    const whatsappUrl = `https://wa.me/919160345681?text=${encodeURIComponent(formattedMessage)}`;
     window.open(whatsappUrl, "_blank");
   };
 
@@ -73,7 +78,7 @@ ${message.trim() ? `- Message: ${message.trim()}` : ""}`;
           <GoldDivider className="mt-8" />
           
           <p className="mx-auto mt-8 max-w-xl font-body text-[15px] leading-[1.8]" style={{ color: "rgba(246,240,228,0.7)" }}>
-            Reserve a table at Reeves Royale. Fill in your details below and confirm your booking instantly via WhatsApp.
+            Reserve a table at Reeves Restaurant. Fill in your details below and confirm your booking instantly via WhatsApp.
           </p>
 
           {/* Interactive Reservation Form */}
@@ -160,8 +165,18 @@ ${message.trim() ? `- Message: ${message.trim()}` : ""}`;
           <div className="mt-20 grid grid-cols-1 gap-8 border-t border-[#D4A843]/20 pt-12 sm:grid-cols-3">
             <div>
               <div className="font-body text-[10px] uppercase tracking-[0.35em] text-gold-bright">Hours & Contact</div>
-              <div className="mt-3 font-display text-2xl" style={{ color: "#F6F0E4" }}>11AM – 11PM</div>
-              <a href="tel:+919160345682" className="mt-1.5 block font-display text-lg hover:text-gold-bright transition-colors duration-300" style={{ color: "rgba(246,240,228,0.7)" }}>+91 91603 45682</a>
+              <div className="mt-3 font-display text-base leading-snug" style={{ color: "#F6F0E4" }}>
+                Everyday: <br />
+                11AM – 4:30PM & 6:30PM – 10:15PM
+              </div>
+              <a
+                href="tel:+919160345681"
+                onClick={() => trackPhoneCallClick("+919160345681", "Reservation_Section_Footer")}
+                className="mt-1.5 block font-display text-lg hover:text-gold-bright transition-colors duration-300"
+                style={{ color: "rgba(246,240,228,0.7)" }}
+              >
+                +91 91603 45681
+              </a>
             </div>
             <div>
               <div className="font-body text-[10px] uppercase tracking-[0.35em] text-gold-bright">Address</div>
@@ -169,6 +184,7 @@ ${message.trim() ? `- Message: ${message.trim()}` : ""}`;
                 href={GOOGLE_MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('map_click', { location: 'Reservation_Section_Footer' })}
                 className="mt-3 block font-display text-2xl hover:text-gold-bright transition-colors duration-300"
                 style={{ color: "#F6F0E4" }}
               >

@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { ArrowUpRight, UtensilsCrossed } from "lucide-react";
 import { WordsPullUpMultiStyle, FloatingParticles, EASE } from "./primitives";
-import { SWIGGY_ORDER_URL, GOOGLE_MAPS_URL } from "@/data/menu";
+import { ZOMATO_ORDER_URL, GOOGLE_MAPS_URL } from "@/data/menu";
 
 export function HeroSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -54,7 +54,7 @@ export function HeroSection() {
             transition={{ duration: 1, ease: EASE, delay: 1.4 }}
             className="mt-10 max-w-lg font-body text-base leading-[1.7] text-warm md:text-lg"
           >
-            Experience unforgettable dining through authentic flavors, elegant surroundings, and warm hospitality — woven from heritage spices and Royale craft.
+            Experience unforgettable dining through authentic flavors, elegant surroundings, and warm hospitality — woven from heritage spices and culinary craft.
           </motion.p>
 
           <motion.div
@@ -71,7 +71,7 @@ export function HeroSection() {
               <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
             </a>
             <a
-              href={SWIGGY_ORDER_URL}
+              href={ZOMATO_ORDER_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#B8860B] to-[#D4A843] px-7 py-4 font-body text-[12px] uppercase tracking-[0.3em] text-white shadow-[0_10px_30px_-12px_rgba(184,134,11,0.6)] transition hover:translate-y-[-2px]"
@@ -116,10 +116,10 @@ export function HeroSection() {
               className="absolute inset-0 flex items-center justify-center"
             >
               <div
-                className="font-display text-[140px] md:text-[180px] font-medium leading-none tracking-tight text-espresso"
+                className="font-display text-[110px] md:text-[140px] font-medium leading-none tracking-tight text-espresso"
                 style={{ opacity: 0.06 }}
               >
-                ROYALE
+                REEVES
               </div>
             </motion.div>
             {/* center medallion */}
@@ -132,7 +132,7 @@ export function HeroSection() {
               >
                 <UtensilsCrossed className="text-gold" size={32} />
               </motion.div>
-              <div className="font-display text-3xl italic text-espresso">Reeves Royale</div>
+              <div className="font-display text-3xl italic text-espresso">Reeves Restaurant</div>
               <a
                 href={GOOGLE_MAPS_URL}
                 target="_blank"

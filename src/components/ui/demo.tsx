@@ -31,7 +31,8 @@ export function Calendar20({
   const setActiveTime = onSelectTime || setLocalTime
 
   const timeSlots = [
-    // Lunch: 11:30 AM - 3:30 PM
+    // Lunch: 11:00 AM - 4:30 PM
+    "11:00 AM",
     "11:30 AM",
     "12:00 PM",
     "12:30 PM",
@@ -41,7 +42,10 @@ export function Calendar20({
     "2:30 PM",
     "3:00 PM",
     "3:30 PM",
-    // Dinner: 7:00 PM - 10:30 PM
+    "4:00 PM",
+    "4:30 PM",
+    // Dinner: 6:30 PM - 10:15 PM
+    "6:30 PM",
     "7:00 PM",
     "7:30 PM",
     "8:00 PM",
@@ -49,7 +53,7 @@ export function Calendar20({
     "9:00 PM",
     "9:30 PM",
     "10:00 PM",
-    "10:30 PM"
+    "10:15 PM"
   ]
 
   return (

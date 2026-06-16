@@ -18,10 +18,10 @@ export function VideoSection() {
         <div className="flex flex-col items-center text-center mb-16">
           <SectionBadge>Video Tour</SectionBadge>
           <h2 className="mt-6 font-display font-light text-espresso leading-tight text-center" style={{ fontSize: "clamp(32px, 4.5vw, 60px)" }}>
-            A Glimpse of the <span className="italic text-gold">Royale</span> Experience
+            A Glimpse of the <span className="italic text-gold">Reeves</span> Experience
           </h2>
           <p className="mt-4 max-w-lg mx-auto font-body text-sm text-warm">
-            Step inside Reeves Royale and experience the luxury dining ambience and culinary artistry in Kakinada.
+            Step inside Reeves Restaurant and experience the luxury dining ambience and culinary artistry in Kakinada.
           </p>
         </div>
 
@@ -37,14 +37,12 @@ export function VideoSection() {
           
           {/* Responsive Video Container */}
           <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black z-0">
-            <iframe
-              className="absolute inset-0 w-full h-full"
-              src="https://www.youtube.com/embed/-8yKjnkUY7g?si=7RljkqmhTR09M8RE"
-              title="YouTube video player"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
+            <video
+              className="absolute inset-0 w-full h-full object-cover"
+              src="https://res.cloudinary.com/dhdnd1w8z/video/upload/f_auto,q_auto/v1781448605/lv_0_20260614200311_ofange.mp4"
+              controls
+              playsInline
+              preload="metadata"
             />
           </div>
         </motion.div>

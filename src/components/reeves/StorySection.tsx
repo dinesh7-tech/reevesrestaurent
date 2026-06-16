@@ -21,13 +21,13 @@ export function StorySection() {
             A Dining Destination Built On <span className="italic text-gold">Flavor</span> And Craft.
           </h2>
           <p className="mt-10 max-w-lg font-body text-[17px] leading-[1.8] text-warm">
-            From the bustling heart of Surya Rao Peta, Reeves Royale was conceived as a sanctuary of taste — where the slow ritual of dum biryani meets the warmth of Andhra hospitality, served beneath chandeliers and arched windows.
+            From the bustling heart of Surya Rao Peta, Reeves Restaurant was conceived as a sanctuary of taste — where the slow ritual of dum biryani meets the warmth of Andhra hospitality, served beneath chandeliers and arched windows.
           </p>
           <div className="mt-12 border-l-2 border-gold/40 pl-8">
             <p className="font-display text-2xl italic leading-[1.4] text-espresso">
               "Every plate is a small ceremony — measured, generous, and made to be remembered."
             </p>
-            <div className="mt-4 font-body text-[11px] uppercase tracking-[0.3em] text-muted-warm">— The Royale Kitchen</div>
+            <div className="mt-4 font-body text-[11px] uppercase tracking-[0.3em] text-muted-warm">— The Reeves Kitchen</div>
           </div>
           <div className="mt-14 grid grid-cols-3 gap-6 border-t border-gold-soft pt-10">
             <div>
@@ -60,7 +60,7 @@ export function StorySection() {
           >
             <div className="absolute inset-5 arch-frame border border-gold/30" />
             <div className="absolute inset-0 flex flex-col items-center justify-center px-10 text-center">
-              <div className="font-display text-[10px] uppercase tracking-[0.5em] text-gold">Reeves Royale</div>
+              <div className="font-display text-[10px] uppercase tracking-[0.5em] text-gold">Reeves Restaurant</div>
               <div className="my-8 flex h-24 w-24 items-center justify-center rounded-full border border-gold/40 bg-cream/40 backdrop-blur">
                 <UtensilsCrossed className="text-gold" size={28} />
               </div>
@@ -73,10 +73,13 @@ export function StorySection() {
                   <div className="font-display text-xl text-espresso">Est. 2018</div>
                   <div className="font-body text-[9px] uppercase tracking-[0.25em] text-muted-warm">Heritage</div>
                 </div>
-                <div className="flex flex-col items-center gap-2 bg-cream/70 px-4 py-6 backdrop-blur">
+                <div className="flex flex-col items-center gap-2 bg-cream/70 px-4 py-6 backdrop-blur text-center justify-center">
                   <Clock size={16} className="text-gold" />
-                  <div className="font-display text-xl text-espresso">11–11</div>
-                  <div className="font-body text-[9px] uppercase tracking-[0.25em] text-muted-warm">Daily</div>
+                  <div className="font-display text-[10px] leading-tight text-espresso font-semibold">
+                    Everyday: <br />
+                    11AM–4:30PM & 6:30–10:15PM
+                  </div>
+                  <div className="font-body text-[8px] uppercase tracking-[0.2em] text-muted-warm">Store Hours</div>
                 </div>
               </div>
             </div>

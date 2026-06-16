@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { SWIGGY_ORDER_URL } from "@/data/menu";
+import { ZOMATO_ORDER_URL } from "@/data/menu";
+import { trackReservationClick, trackMenuViewClick } from "@/lib/analytics";
 
 const LINKS = [
   { label: "Story", href: "/#story" },
@@ -50,7 +51,14 @@ export function Navbar() {
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 md:px-10 md:py-6">
         <div className="hidden flex-1 items-center gap-8 md:flex">
           {LINKS.slice(0, 3).map((l) => (
-            <a key={l.href} href={l.href} className="gold-underline font-body text-[12px] uppercase tracking-[0.28em] text-warm">
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={() => {
+                if (l.label === "Menu") trackMenuViewClick("explore_menu", "Navbar");
+              }}
+              className="gold-underline font-body text-[12px] uppercase tracking-[0.28em] text-warm"
+            >
               {l.label}
             </a>
           ))}
@@ -58,8 +66,8 @@ export function Navbar() {
         <a href="#top" className="flex flex-1 items-center justify-start md:justify-center">
           <div className="text-center leading-none">
             <div className="font-display text-[10px] uppercase tracking-[0.4em] text-gold">Est. 2018</div>
-            <div className="font-display text-2xl font-medium tracking-[0.25em] text-espresso md:text-3xl">
-              REEVES <span className="italic text-gold">ROYALE</span>
+            <div className="font-display text-2xl font-medium tracking-[0.2em] text-espresso md:text-3xl">
+              REEVES <span className="italic text-gold">RESTAURANT</span>
             </div>
           </div>
         </a>
@@ -70,15 +78,17 @@ export function Navbar() {
             </a>
           ))}
           <a
-            href={SWIGGY_ORDER_URL}
+            href={ZOMATO_ORDER_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackMenuViewClick("zomato_order", "Navbar_Button")}
             className="inline-flex items-center rounded-full border border-gold px-4.5 py-2 font-body text-[11px] uppercase tracking-[0.22em] text-espresso hover:bg-gold/10 transition hover:translate-y-[-2px]"
           >
             Order Online
           </a>
           <a
             href="/#reserve"
+            onClick={() => trackReservationClick("Navbar_Reserve")}
             className="inline-flex items-center rounded-full bg-gradient-to-r from-[#B8860B] to-[#D4A843] px-5 py-2 font-body text-[11px] uppercase tracking-[0.22em] text-white shadow-[0_10px_30px_-12px_rgba(184,134,11,0.6)] transition hover:translate-y-[-2px]"
           >
             Reserve
@@ -95,17 +105,24 @@ export function Navbar() {
               <a
                 key={l.href}
                 href={l.href}
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  setOpen(false);
+                  if (l.label === "Menu") trackMenuViewClick("explore_menu", "Navbar_Mobile");
+                  if (l.label === "Reserve") trackReservationClick("Navbar_Mobile_Reserve");
+                }}
                 className="py-2.5 font-body text-sm uppercase tracking-[0.25em] text-warm"
               >
                 {l.label}
               </a>
             ))}
             <a
-              href={SWIGGY_ORDER_URL}
+              href={ZOMATO_ORDER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                trackMenuViewClick("zomato_order", "Navbar_Mobile_Button");
+              }}
               className="mt-4 inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#B8860B] to-[#D4A843] py-3 text-center font-body text-xs uppercase tracking-[0.25em] text-white shadow-[0_10px_25px_-8px_rgba(184,134,11,0.5)]"
             >
               Order Online

@@ -6,11 +6,14 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportError } from "../lib/error-reporting";
+import { SEO_CONFIG } from "../lib/seo-config";
+import { trackPageView, trackScrollDepth } from "../lib/analytics";
 
 function NotFoundComponent() {
   return (
@@ -77,15 +80,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Reeves Royale — Royal Dining in Kakinada" },
-      { name: "description", content: "Reeves Royale Restaurant in Surya Rao Peta, Kakinada — signature biryanis, Andhra heritage, and royal hospitality." },
-      { name: "author", content: "Reeves Royale" },
-      { property: "og:title", content: "Reeves Royale — Royal Dining in Kakinada" },
-      { property: "og:description", content: "Reeves Royale Restaurant in Surya Rao Peta, Kakinada — signature biryanis, Andhra heritage, and royal hospitality." },
+      { title: "Reeves Restaurant — Royal Dining in Kakinada" },
+      { name: "description", content: "Reeves Restaurant in Surya Rao Peta, Kakinada — signature biryanis, Andhra heritage, and royal hospitality." },
+      { name: "author", content: "Reeves Restaurant" },
+      // Google Search Console HTML Tag Verification Placeholder.
+      // REPLACE 'YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE' with your actual token.
+      { name: "google-site-verification", content: "YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE" },
+      { property: "og:title", content: "Reeves Restaurant — Royal Dining in Kakinada" },
+      { property: "og:description", content: "Reeves Restaurant in Surya Rao Peta, Kakinada — signature biryanis, Andhra heritage, and royal hospitality." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@ReevesRoyale" },
-      { name: "twitter:title", content: "Reeves Royale — Royal Dining in Kakinada" },
+      { name: "twitter:site", content: "@ReevesRestaurant" },
+      { name: "twitter:title", content: "Reeves Restaurant — Royal Dining in Kakinada" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -98,6 +104,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      // Favicon support links
+      { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+      { rel: "shortcut icon", type: "image/x-icon", href: "/favicon.ico" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/logo-preloader.gif" }
     ],
   }),
   shellComponent: RootShell,
@@ -110,9 +120,49 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        {/* Google Tag Manager (Script) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','${SEO_CONFIG.gtmContainerId}');`
+          }}
+        />
+        {/* End Google Tag Manager */}
+
+        {/* Global Site Tag (gtag.js) - Google Analytics */}
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SEO_CONFIG.gaMeasurementId}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){window.dataLayer.push(arguments);}
+              window.gtag = gtag;
+              gtag('js', new Date());
+              gtag('config', '${SEO_CONFIG.gaMeasurementId}', {
+                page_path: window.location.pathname,
+              });
+            `
+          }}
+        />
+        {/* End Google Analytics */}
+
         <HeadContent />
       </head>
       <body>
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${SEO_CONFIG.gtmContainerId}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        {/* End Google Tag Manager (noscript) */}
+
         {children}
         <Scripts />
       </body>
@@ -122,6 +172,38 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { location } = useRouterState();
+  const pathname = location.pathname;
+
+  // Track page views and scroll depths dynamically on the client
+  useEffect(() => {
+    // 1. Page View Tracking
+    trackPageView(pathname);
+
+    // 2. Scroll Depth Tracking
+    const trackedDepths = new Set<number>();
+    const handleScroll = () => {
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollHeight <= 0) return;
+      const scrollPercentage = Math.round((window.scrollY / scrollHeight) * 100);
+
+      const thresholds = [25, 50, 75, 90];
+      for (const threshold of thresholds) {
+        if (scrollPercentage >= threshold && !trackedDepths.has(threshold)) {
+          trackedDepths.add(threshold);
+          trackScrollDepth(threshold);
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    // Run initial scroll check in case page is already scrolled
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
